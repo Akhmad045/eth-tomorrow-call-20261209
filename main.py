@@ -127,6 +127,14 @@ def self_test():
         problems.append("target does not break the Dec 6 low")
     if INVALIDATION != RANGE_HIGH_24H:
         problems.append("invalidation is not the cited 24h high")
+    # Coherence: a short call must target below spot with invalidation
+    # above spot, otherwise the direction and the levels contradict.
+    if not TARGET < SPOT_USD:
+        problems.append("target is not below spot for a short call")
+    if not INVALIDATION > SPOT_USD:
+        problems.append("invalidation is not above spot")
+    if "Dec 10" not in text:
+        problems.append("call date (Dec 10) missing")
     print("SELF-TEST %s" % ("PASSED" if not problems else "FAILED"))
     print("entry: %s" % text)
     print("characters: %d" % n_chars)
